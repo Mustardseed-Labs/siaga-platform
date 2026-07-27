@@ -1,0 +1,46 @@
+version: '3.9'
+
+services:
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    env_file:
+      - .env.development
+    ports:
+      - "8000:8000"
+    environment:
+      APP_ENV: development
+      DATABASE_URL: ${DATABASE_URL:-postgresql://siaga:siaga@db:5432/siaga}
+      REDIS_URL: ${REDIS_URL:-redis://redis:6379/0}
+    depends_on:
+      - db
+      - redis
+    restart: unless-stopped
+    networks:
+      - siaga-network
+
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-siaga}
+      POSTGRES_USER: ${POSTGRES_USER:-siaga}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-siaga}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks:
+      - siaga-network
+
+  redis:
+    image: redis:7-alpine
+    restart: unless-stopped
+    networks:
+      - siaga-network
+
+networks:
+  siaga-network:
+    driver: bridge
+
+volumes:
+  db_data:

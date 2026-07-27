@@ -1,0 +1,21 @@
+# siaga-platform/packages/telemetry/application/README.md
+
+# Telemetry Application Package
+
+This package is part of the SIAGA platform and is responsible for handling telemetry-related functionalities. It follows the principles of Domain Driven Design and Clean Architecture, ensuring that the business logic is separated from the infrastructure and presentation layers.
+
+## Structure
+
+- **domain/**: Contains domain models and business logic related to telemetry.
+- **application/**: Contains application services and use cases for telemetry.
+- **infrastructure/**: Contains infrastructure-related code, such as database access and external service integrations.
+- **interfaces/**: Defines interfaces for communication between different layers and external systems.
+- **tests/**: Contains unit and integration tests for the telemetry package.
+
+## Getting Started
+
+To get started with the telemetry package, ensure that you have the necessary dependencies installed and configured. Refer to the main project documentation for setup instructions.
+
+## Contribution
+
+Contributions to the telemetry package are welcome. Please follow the guidelines outlined in the Development Guide for best practices and coding standards.

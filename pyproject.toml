@@ -1,0 +1,67 @@
+[project]
+name = "siaga-platform"
+version = "1.0.0"
+description = "SIAGA Connected Care & Safety Operating System"
+authors = [{ name = "Your Name", email = "your.email@example.com" }]
+license = { text = "MIT" }
+requires-python = ">=3.13"
+dependencies = [
+  "fastapi>=0.111.0",
+  "uvicorn[standard]>=0.30.0",
+  "sqlalchemy>=2.0.0",
+  "alembic>=1.13.0",
+  "pydantic>=2.0.0",
+  "pydantic-settings>=2.0.0"
+]
+
+[project.optional-dependencies]
+dev = [
+  "black>=24.0.0",
+  "ruff>=0.6.0",
+  "mypy>=1.11.0",
+  "pytest>=8.0.0",
+  "pre-commit>=3.0.0"
+]
+
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = []
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["backend*"]
+exclude = ["tests*"]
+
+[tool.black]
+line-length = 88
+target-version = ["py313"]
+include = '\.pyi?$'
+exclude = '''
+/(
+    \.git
+    |\.venv
+    |__pycache__
+    |build
+    |dist
+)/
+'''
+
+[tool.ruff]
+target-version = "py313"
+
+[tool.ruff.lint]
+select = ["F", "E", "W", "I", "C", "B", "T"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.13"
+files = ["backend", "packages"]
+ignore_missing_imports = true
+strict = false
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests", "tests"]
+addopts = "-v --tb=short"
